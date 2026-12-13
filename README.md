@@ -12,17 +12,17 @@
 
 I'm a software developer who builds and ships full-stack web applications. Most of my work uses TypeScript, Next.js and React on the front end, with Node.js or PHP behind them and a relational database underneath.
 
-I like owning a feature from start to finish: designing the data model, writing the API, adding AI where it actually helps the user, and deploying it. My recent work includes a bilingual Arabic and English platform with a full admin portal and an AI study assistant.
+I like owning a feature from start to finish: designing the data model, writing the API, adding AI where it actually helps the user, and deploying it. My recent work includes a bilingual Arabic and English website with an AI customer assistant and an AI study assistant.
 
 I'm open to full-stack and software engineering roles.
 
 ## Featured projects
 
-### Philippines English Experts
-A bilingual website (Arabic right-to-left and English) and admin portal for a consultancy that helps Arabic-speaking students study English in the Philippines. It includes a school directory with side-by-side comparison, an AI study advisor that answers from the site's own published content, an inquiry pipeline for staff, role-based admin accounts with passkey sign-in, and email and push notifications.
+### German Experts KSA
+A bilingual (Arabic and English) website for a European car service workshop in Riyadh, with service pages, appointment booking, a spare-parts catalog with customer accounts and orders, and contact by WhatsApp, phone and maps. I built the site end to end, including an AI customer assistant on the Gemini API with consent checks, usage limits and a safe fallback when the AI service is unavailable, server-side account security (hashed passwords, CSRF protection, rate limiting, email OTP verification) and automated tests and release checks for the assistant.
 
-**Stack:** Next.js 15, React 19, TypeScript, Tailwind CSS, PostgreSQL (Neon), OpenAI API, Resend, Vercel<br>
-**Live site:** [philippinesexperts.com](https://www.philippinesexperts.com) · Source code is private
+**Stack:** PHP, JavaScript, Gemini API, PHPMailer<br>
+**Live site:** [germanexpertsksa.com](https://germanexpertsksa.com) · Source code is private
 
 ### StudyGenie
 An AI study assistant that turns study material into summaries, quizzes and explanations, with saved chat history. It has JWT authentication, password reset by email OTP and PWA support, and the OpenAI key is kept on the server only.
@@ -59,7 +59,7 @@ A personal finance app for tracking income and expenses, with a dashboard and ch
 | Frontend | React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite |
 | Backend | Node.js, Express, PHP, REST APIs, JWT authentication |
 | Databases | PostgreSQL, MySQL, MongoDB, Prisma, Supabase |
-| AI & Integrations | OpenAI API, Gemini API, Resend, Brevo, Web Push |
+| AI & Integrations | OpenAI API, Resend, Brevo, Web Push |
 | Testing | Appium, JUnit 5, Java, Node.js test runner |
 | Deployment & Tools | Git, GitHub Actions, Docker, Vercel, Railway |
 
