@@ -12,7 +12,7 @@
 
 I'm a software developer who builds and ships full-stack web applications. Most of my work uses TypeScript, Next.js and React on the front end, with Node.js or PHP behind them and a relational database underneath.
 
-I like owning a feature from start to finish: designing the data model, writing the API, adding AI where it actually helps the user, and deploying it. My recent work includes a bilingual Arabic and English platform with a full admin portal, an AI study assistant, and a mobile app that uses AI to detect fruit diseases.
+I like owning a feature from start to finish: designing the data model, writing the API, adding AI where it actually helps the user, and deploying it. My recent work includes a bilingual Arabic and English platform with a full admin portal and an AI study assistant.
 
 I'm open to full-stack and software engineering roles.
 
@@ -29,11 +29,6 @@ An AI study assistant that turns study material into summaries, quizzes and expl
 
 **Stack:** React, Vite, Tailwind CSS, Node.js, Express, MongoDB, OpenAI API<br>
 **Code:** [iamayham/StudyGenie](https://github.com/iamayham/StudyGenie)
-
-### AgriVision · in progress
-A mobile app that uses AI to detect fruit diseases from photos and lets growers sell their produce directly through a built-in marketplace.
-
-**Status:** in development; the repository is not public yet
 
 ### AI HQ · in development
 A bilingual (Arabic and English) web platform for managing a team of AI agents, with role definitions and an interactive virtual office view. It is built security-first: owner-only sign-in, row-level security on every table, audit logging and a deny-by-default policy for anything an agent can run.
