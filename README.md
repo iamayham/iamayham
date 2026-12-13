@@ -5,7 +5,7 @@
 
 ## 👨‍💻 About me
 
-I'm a full-stack developer based in the Philippines who builds full-stack web applications end to end, from database design to a deployed product. My recent work includes an AI-powered study assistant, a Next.js e-commerce platform and Android UI test automation with Appium.
+I'm a developer based in the Philippines who builds full-stack web applications end to end, from database design to a deployed product. My recent work includes an AI-powered study assistant, a Next.js e-commerce platform and Android UI test automation with Appium.
 
 - 💼 Open to developer roles
 - 🧠 Interested in full-stack development, AI integrations and test automation
