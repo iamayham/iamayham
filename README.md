@@ -4,15 +4,15 @@
 
 **Full-Stack Developer | AI Integration | Software Engineering**
 
-[Email](mailto:Ayham.kalsam@gmail.com) &nbsp;·&nbsp; [GitHub](https://github.com/iamayham)
+[LinkedIn](https://www.linkedin.com/in/ayham-kalsam-3b518730b/) &nbsp;·&nbsp; [Email](mailto:Ayham.kalsam@gmail.com) &nbsp;·&nbsp; [GitHub](https://github.com/iamayham)
 
 </div>
 
 ## About me
 
-I'm a fourth-year BS Information Technology student who builds and ships full-stack web applications. Most of my work uses TypeScript, Next.js and React on the front end, with Node.js or PHP behind them and a relational database underneath.
+I'm a software developer who builds and ships full-stack web applications. Most of my work uses TypeScript, Next.js and React on the front end, with Node.js or PHP behind them and a relational database underneath.
 
-I like owning a feature from start to finish: designing the data model, writing the API, adding AI where it actually helps the user, and deploying it. My recent work includes a bilingual Arabic and English platform with a full admin portal, an AI study assistant, and my capstone project on AI-based fruit disease detection.
+I like owning a feature from start to finish: designing the data model, writing the API, adding AI where it actually helps the user, and deploying it. My recent work includes a bilingual Arabic and English platform with a full admin portal, an AI study assistant, and a mobile app that uses AI to detect fruit diseases.
 
 I'm open to full-stack and software engineering roles.
 
@@ -30,7 +30,7 @@ An AI study assistant that turns study material into summaries, quizzes and expl
 **Stack:** React, Vite, Tailwind CSS, Node.js, Express, MongoDB, OpenAI API<br>
 **Code:** [iamayham/StudyGenie](https://github.com/iamayham/StudyGenie)
 
-### AgriVision · capstone project, in progress
+### AgriVision · in progress
 A mobile app that uses AI to detect fruit diseases from photos and lets growers sell their produce directly through a built-in marketplace.
 
 **Status:** in development; the repository is not public yet
@@ -70,4 +70,4 @@ A personal finance app for tracking income and expenses, with a dashboard and ch
 
 ## Contact
 
-The best way to reach me is by email at [Ayham.kalsam@gmail.com](mailto:Ayham.kalsam@gmail.com).
+You can reach me by email at [Ayham.kalsam@gmail.com](mailto:Ayham.kalsam@gmail.com) or on [LinkedIn](https://www.linkedin.com/in/ayham-kalsam-3b518730b/).
