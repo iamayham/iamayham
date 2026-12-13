@@ -1,60 +1,73 @@
-<h1 align="center">Hi, I'm Ayham Kalsam 👋</h1>
-<p align="center"><b>Full-Stack Web Developer · AI-Powered Apps · Test Automation</b></p>
+<div align="center">
 
----
+# Ayham Kalsam
 
-## 👨‍💻 About me
+**Full-Stack Developer | AI Integration | Software Engineering**
 
-I'm a developer who builds full-stack web applications end to end, from database design to a deployed product. My recent work includes an AI-powered study assistant, a Next.js e-commerce platform and Android UI test automation with Appium.
+[Email](mailto:Ayham.kalsam@gmail.com) &nbsp;·&nbsp; [GitHub](https://github.com/iamayham)
 
-- 💼 Open to developer roles
-- 🧠 Interested in full-stack development, AI integrations and test automation
-- 🚀 I like shipping real, deployed projects
+</div>
 
-## 🛠️ Tech stack
+## About me
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI_API-412991?style=flat-square&logo=openai&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+I'm a fourth-year BS Information Technology student who builds and ships full-stack web applications. Most of my work uses TypeScript, Next.js and React on the front end, with Node.js or PHP behind them and a relational database underneath.
 
-## 🚀 Featured projects
+I like owning a feature from start to finish: designing the data model, writing the API, adding AI where it actually helps the user, and deploying it. My recent work includes a bilingual Arabic and English platform with a full admin portal, an AI study assistant, and my capstone project on AI-based fruit disease detection.
 
-### 🎓 [StudyGenie](https://github.com/iamayham/StudyGenie) · [Live demo](https://studygenie.site/)
-AI study assistant with Summary, Quiz, Explain and Chat modes, JWT auth, OTP password reset and PWA support.
-`React` `Vite` `Express` `MongoDB` `OpenAI API` `Tailwind CSS`
+I'm open to full-stack and software engineering roles.
 
-### 🛒 [TechStore](https://github.com/iamayham/TechStore)
-Full-stack e-commerce platform with product catalog, cart and separate admin and customer accounts.
-`Next.js 15` `TypeScript` `Prisma` `MySQL` `Docker`
+## Featured projects
 
-### 💰 [Expense Tracker](https://github.com/iamayham/expense-tracker) · [Live demo](https://trackexpenses.org/)
-Personal finance app with income and expense tracking, charts, custom categories, CSRF protection and email OTP reset.
-`PHP` `MySQL` `PDO` `JavaScript`
+### Philippines English Experts
+A bilingual website (Arabic right-to-left and English) and admin portal for a consultancy that helps Arabic-speaking students study English in the Philippines. It includes a school directory with side-by-side comparison, an AI study advisor that answers from the site's own published content, an inquiry pipeline for staff, role-based admin accounts with passkey sign-in, and email and push notifications.
 
-### 📚 [Book King LIMS](https://github.com/iamayham/BOOK-KING-LIMS)
-Library information management system with borrowing, returns, multiple branches and admin management.
-`PHP` `MySQL` `Docker`
+**Stack:** Next.js 15, React 19, TypeScript, Tailwind CSS, PostgreSQL (Neon), OpenAI API, Resend, Vercel<br>
+**Live site:** [philippinesexperts.com](https://www.philippinesexperts.com) · Source code is private
 
-### 🧪 [Login Test Automation](https://github.com/iamayham/login_test)
-Automated Android UI tests for a login flow covering valid login, wrong password and form reset.
-`Java` `JUnit 5` `Appium`
+### StudyGenie
+An AI study assistant that turns study material into summaries, quizzes and explanations, with saved chat history. It has JWT authentication, password reset by email OTP and PWA support, and the OpenAI key is kept on the server only.
 
-## 📊 GitHub stats
+**Stack:** React, Vite, Tailwind CSS, Node.js, Express, MongoDB, OpenAI API<br>
+**Code:** [iamayham/StudyGenie](https://github.com/iamayham/StudyGenie)
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=iamayham&show_icons=true&hide_border=true" alt="GitHub stats" height="160"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=iamayham&layout=compact&hide_border=true" alt="Top languages" height="160"/>
-</p>
+### AgriVision · capstone project, in progress
+A mobile app that uses AI to detect fruit diseases from photos and lets growers sell their produce directly through a built-in marketplace.
+
+**Status:** in development; the repository is not public yet
+
+### AI HQ · in development
+A bilingual (Arabic and English) web platform for managing a team of AI agents, with role definitions and an interactive virtual office view. It is built security-first: owner-only sign-in, row-level security on every table, audit logging and a deny-by-default policy for anything an agent can run.
+
+**Stack:** Next.js, React, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Three.js, Zod, Zustand<br>
+**Status:** source code is private while in development
+
+### TechStore
+A full-stack e-commerce store with product and category pages, cart, checkout, customer profiles and an admin dashboard for products, categories, orders and users.
+
+**Stack:** Next.js 15, TypeScript, Tailwind CSS, Prisma, MySQL, Docker<br>
+**Code:** [iamayham/TechStore](https://github.com/iamayham/TechStore)
+
+### Expense Tracker
+A personal finance app for tracking income and expenses, with a dashboard and charts, custom categories, preferred currency, CSRF protection and password reset by email OTP.
+
+**Stack:** PHP, MySQL (PDO), JavaScript<br>
+**Code:** [iamayham/expense-tracker](https://github.com/iamayham/expense-tracker)
+
+### More projects
+- [Book King LIMS](https://github.com/iamayham/BOOK-KING-LIMS): library management system with borrowing, returns and multi-branch admin tools (PHP, MySQL, Docker)
+- [Login Test Automation](https://github.com/iamayham/login_test): Appium UI tests for an Android login flow (Java, JUnit 5, Maven)
+
+## Technical skills
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite |
+| Backend | Node.js, Express, PHP, REST APIs, JWT authentication |
+| Databases | PostgreSQL, MySQL, MongoDB, Prisma, Supabase |
+| AI & Integrations | OpenAI API, Gemini API, Resend, Brevo, Web Push |
+| Testing | Appium, JUnit 5, Java, Node.js test runner |
+| Deployment & Tools | Git, GitHub Actions, Docker, Vercel, Railway |
+
+## Contact
+
+The best way to reach me is by email at [Ayham.kalsam@gmail.com](mailto:Ayham.kalsam@gmail.com).
