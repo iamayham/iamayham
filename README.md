@@ -1,15 +1,15 @@
 <h1 align="center">Hi, I'm Ayham Kalsam 👋</h1>
-<p align="center"><b>Full-Stack Web Developer · BSIT Student · AI-Powered Apps</b></p>
+<p align="center"><b>Full-Stack Web Developer · AI-Powered Apps · Test Automation</b></p>
 
 ---
 
 ## 👨‍💻 About me
 
-I'm a 4th-year BSIT student in the Philippines who builds full-stack web applications end to end, from database design to a deployed product. My recent work includes an AI-powered study assistant, a Next.js e-commerce platform and Android UI test automation with Appium.
+I'm a full-stack developer based in the Philippines who builds full-stack web applications end to end, from database design to a deployed product. My recent work includes an AI-powered study assistant, a Next.js e-commerce platform and Android UI test automation with Appium.
 
-- 💼 Open to junior developer roles and internships
+- 💼 Open to developer roles
 - 🧠 Interested in full-stack development, AI integrations and test automation
-- 🚀 I like shipping real, deployed projects, not just coursework
+- 🚀 I like shipping real, deployed projects
 
 ## 🛠️ Tech stack
 
