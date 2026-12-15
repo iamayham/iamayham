@@ -15,20 +15,20 @@
   },
   "about": [
     {
-      "message": "build AI HQ, a bilingual workspace for a team of AI agents",
-      "date": "today"
-    },
-    {
-      "message": "learn Supabase row-level security and Three.js",
-      "date": "this week"
-    },
-    {
       "message": "ship germanexpertsksa.com with a Gemini AI assistant",
       "date": "last month"
     },
     {
-      "message": "init: start BSIT and write my first lines of code",
-      "date": "2023"
+      "message": "ship TechStore, a full-stack e-commerce store",
+      "date": "Jun 2026"
+    },
+    {
+      "message": "ship StudyGenie, an AI assistant that turns notes into quizzes",
+      "date": "May 2026"
+    },
+    {
+      "message": "init: start BOOK-KING-LIMS, a library management system",
+      "date": "Apr 2025"
     }
   ],
   "stack": [

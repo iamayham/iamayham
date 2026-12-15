@@ -21,13 +21,13 @@ const THEMES = {
   // GitHub's own contribution greens, on GitHub's neutral greys
   light: {
     name: 'light',
-    card: '#FFFFFF', border: '#D0D7DE', text: '#1F2328', muted: '#656D76',
+    card: '#FFFFFF', border: '#D0D7DE', text: '#1F2328', muted: '#57606A',
     levels: ['#EBEDF0', '#9BE9A8', '#40C463', '#30A14E', '#216E39'],
     accent: '#1A7F37', strong: '#1A7F37', other: '#D0D7DE', sweep: '#FFFFFF', glow: '#1F2328',
   },
   dark: {
     name: 'dark',
-    card: '#0D1117', border: '#30363D', text: '#E6EDF3', muted: '#8D96A0',
+    card: '#0D1117', border: '#30363D', text: '#E6EDF3', muted: '#B1BAC4',
     levels: ['#161B22', '#0E4429', '#006D32', '#26A641', '#39D353'],
     accent: '#39D353', strong: '#39D353', other: '#30363D', sweep: '#D2FFD9', glow: '#AFF5B4',
   },
@@ -242,10 +242,10 @@ class Card {
     const t = this.theme;
     if (this.sample) {
       const label = 'Sample data';
-      const lw = label.length * 11 * CHAR_W + 26;
-      this.add(`<g class="fade ${this.d(0)}"><rect x="${r2(this.w - lw - 18)}" y="16" width="${r2(lw)}" height="22" rx="5" fill="${t.levels[0]}" stroke="${t.border}"/>`,
-        `<rect x="${r2(this.w - lw - 10)}" y="23" width="8" height="8" rx="1.5" fill="${t.accent}"/>`,
-        this.text(this.w - 26, 31.5, label, { size: 11, fill: t.muted, anchor: 'end' }), '</g>');
+      const lw = label.length * 24 * CHAR_W + 42;
+      this.add(`<g class="fade ${this.d(0)}"><rect x="${r2(this.w - lw - 24)}" y="22" width="${r2(lw)}" height="36" rx="8" fill="${t.levels[0]}" stroke="${t.border}"/>`,
+        `<rect x="${r2(this.w - lw - 10)}" y="33" width="14" height="14" rx="3" fill="${t.accent}"/>`,
+        this.text(this.w - 36, 48, label, { size: 24, fill: t.text, anchor: 'end' }), '</g>');
     }
     const P = this.period;
     const delayCss = [...this.delays].map(([n, s]) => `.${n}{animation-delay:${s}s}`).join('');
@@ -363,12 +363,36 @@ const FONT = {
 
 // ---------------------------------------------------------------- cards
 
+// Every card is 800 wide and shown full width, so on a phone the text stays readable.
+// Smallest text is 22 units (about 10 px on a phone), body text 26 and up.
+const W = 800, PAD = 32;
+const T = { title: 34, big: 38, body: 26, small: 27, tiny: 25 };
+
+function titleRow(c, label, right) {
+  const t = c.theme;
+  c.add(`<rect x="${PAD}" y="30" width="18" height="18" rx="4" fill="${t.accent}"/>`, c.text(PAD + 32, 48, label, { size: T.title, weight: 700 }));
+  if (right) c.add(c.text(W - PAD, 47, right, { size: T.small, fill: t.muted, anchor: 'end' }));
+}
+
+function shortRange(a, b) {
+  if (!a) return 'none right now';
+  const A = parseDay(a), B = parseDay(b);
+  const left = `${MONTHS[A.getUTCMonth()]} ${A.getUTCDate()}`;
+  if (a === b) return left;
+  if (A.getUTCFullYear() === B.getUTCFullYear() && A.getUTCMonth() === B.getUTCMonth()) return `${left} – ${B.getUTCDate()}`;
+  return `${left} – ${MONTHS[B.getUTCMonth()]} ${B.getUTCDate()}`;
+}
+
 async function header(theme, avatar) {
-  const c = new Card('header', 1280, 420, theme, { period: 13, label: `${config.fullName || config.headerName}: ${config.role}, ${config.location}` });
+  const roleLines = wrap(config.role, 40, 2);
+  const faceS = 300, fx = PAD, fy = PAD;
+  const roleY = fy + faceS + 54;
+  const h = roleY + (roleLines.length - 1) * 42 + 34;
+  const c = new Card('header', W, h, theme, { period: 13, label: `${config.fullName || config.headerName}: ${config.role}, ${config.location}` });
   const t = theme;
-  // face, 40 x 40
+  // face
   const N = avatar ? avatar.n : FACE_GRID;
-  const fx = 40, fy = 30, pitch = 360 / N, cell = r2(pitch * 0.84), rx = r2(pitch * 0.2);
+  const pitch = faceS / N, cell = r2(pitch * 0.84), rx = r2(pitch * 0.2);
   const faceCells = avatar ? avatar.cells : new Array(N * N).fill(-1);
   for (let i = 0; i < N * N; i++) {
     const x = i % N, y = Math.floor(i / N);
@@ -376,17 +400,19 @@ async function header(theme, avatar) {
     const fill = s < 0 ? t.levels[0] : t.face[s];
     c.add(`<rect x="${r2(fx + x * pitch)}" y="${r2(fy + y * pitch)}" width="${cell}" height="${cell}" rx="${rx}" fill="${fill}" class="p ${c.d((x + y) * (1.9 / (2 * N)))}"/>`);
   }
-  if (!avatar) c.add(c.text(fx + 180, fy + 186, 'add profile/avatar.jpg', { size: 14, fill: t.muted, anchor: 'middle', cls: 'fade' }));
+  if (!avatar) c.add(c.text(fx + faceS / 2, fy + faceS / 2, 'add profile/avatar.jpg', { size: T.small, fill: t.muted, anchor: 'middle', cls: 'fade' }));
 
   // name on a contribution grid
   const name = String(config.headerName || config.username).toUpperCase().slice(0, 8);
-  const cols = 44, rows = 11, gp = 18, gc = 14.5, gx = 454, gy = 38;
   const nameW = name.length * 6 - 1;
+  const gx = fx + faceS + 28, gw0 = W - PAD - gx;
+  const cols = Math.max(31, nameW + 2), rows = 11;
+  const gp = r2(gw0 / cols), gc = r2(gp * 0.8), gy = fy + 6;
   const nx = Math.max(0, Math.floor((cols - nameW) / 2)), ny = 2;
   const on = new Set();
   [...name].forEach((ch, k) => {
     const g = FONT[ch] || FONT[' '];
-    g.forEach((row, ry) => [...row].forEach((v, rx) => { if (v === '1') on.add(`${nx + k * 6 + rx},${ny + ry}`); }));
+    g.forEach((row, ry) => [...row].forEach((v, rx2) => { if (v === '1') on.add(`${nx + k * 6 + rx2},${ny + ry}`); }));
   });
   const rnd = seeded('grid:' + name);
   const lv = t.levels;
@@ -401,56 +427,57 @@ async function header(theme, avatar) {
     const L = r < 0.38 ? 0 : r < 0.62 ? 1 : r < 0.8 ? 2 : r < 0.93 ? 3 : 4;
     const isName = on.has(`${x},${y}`);
     const delay = isName ? (x - nx) * 0.055 : x * 0.02;
-    c.add(`<rect x="${gx + x * gp}" y="${gy + y * gp}" width="${gc}" height="${gc}" rx="2.6" fill="${isName ? nameFill : lv[0]}" class="${isName ? 'n' : 'g'}${L} ${c.d(delay)}"/>`);
+    c.add(`<rect x="${r2(gx + x * gp)}" y="${r2(gy + y * gp)}" width="${gc}" height="${gc}" rx="2" fill="${isName ? nameFill : lv[0]}" class="${isName ? 'n' : 'g'}${L} ${c.d(delay)}"/>`);
   }
-  // soft light sweeping across the name
-  const gw = cols * gp, gh = rows * gp;
+  const gw = r2(cols * gp), gh = r2(rows * gp);
   c.add(`<defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="${t.sweep}" stop-opacity="0"/><stop offset=".5" stop-color="${t.sweep}" stop-opacity="${t.name === 'dark' ? 0.32 : 0.55}"/><stop offset="1" stop-color="${t.sweep}" stop-opacity="0"/></linearGradient>`,
     `<clipPath id="gclip"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="4"/></clipPath></defs>`,
-    `<g clip-path="url(#gclip)"><rect class="sweep" x="${gx - 220}" y="${gy}" width="200" height="${gh}" fill="url(#sw)" opacity="0"/></g>`);
+    `<g clip-path="url(#gclip)"><rect class="sweep" x="${gx - 140}" y="${gy}" width="120" height="${gh}" fill="url(#sw)" opacity="0"/></g>`);
   c.css.push(`.sweep{animation:sweep ${c.period}s ease-in-out infinite}`,
-    `@keyframes sweep{0%,40%{opacity:0;transform:translateX(0)}43%{opacity:1}60%{opacity:1;transform:translateX(${gw + 240}px)}61%,100%{opacity:0;transform:translateX(${gw + 240}px)}}`);
-  // role and location
-  const roleLines = wrap(config.role, 58, 2);
-  roleLines.forEach((line, i) => c.add(c.text(gx, gy + gh + 52 + i * 30, line, { size: 22, weight: 700, cls: `fade ${c.d(1.6 + i * 0.15)}` })));
-  const ly = gy + gh + 52 + roleLines.length * 30 + 8;
-  c.add(`<g class="fade ${c.d(2)}"><rect x="${gx}" y="${ly - 12}" width="12" height="12" rx="2.5" fill="${t.accent}"/>`,
-    c.text(gx + 22, ly, `${config.location}  ·  @${config.username}`, { size: 16, fill: t.muted }), '</g>');
+    `@keyframes sweep{0%,40%{opacity:0;transform:translateX(0)}43%{opacity:1}60%{opacity:1;transform:translateX(${r2(gw + 160)}px)}61%,100%{opacity:0;transform:translateX(${r2(gw + 160)}px)}}`);
+  // location and handle beside the face
+  const infoY = gy + gh + 56;
+  [config.location, `@${config.username}`].filter(Boolean).forEach((line, i) => {
+    const y = infoY + i * 44;
+    c.add(`<g class="fade ${c.d(1.8 + i * 0.15)}"><rect x="${gx}" y="${y - 17}" width="16" height="16" rx="3.5" fill="${i === 0 ? t.accent : t.levels[2]}"/>`,
+      c.text(gx + 28, y, line, { size: T.body, fill: t.text }), '</g>');
+  });
+  // role under the face, full width
+  roleLines.forEach((line, i) => c.add(c.text(PAD, roleY + i * 42, line, { size: 30, weight: 700, cls: `fade ${c.d(1.5 + i * 0.15)}` })));
   return c;
 }
 
 async function about(theme) {
   const items = config.about || [];
-  const rowH = 54, top = 92;
-  const c = new Card('about', 1280, top + items.length * rowH + 14, theme, { period: 12, label: `About ${config.fullName}: ` + items.map((i) => i.message).join('; ') });
+  const msgChars = Math.floor((W - PAD - (PAD + 60) - 8) / (T.body * CHAR_W));
+  const rows = items.map((it) => wrap(it.message, msgChars, 2));
+  const top = 112;
+  const heights = rows.map((r) => 40 + r.length * 36 + 22);
+  const h = top + heights.reduce((a, b) => a + b, 0) - 10;
+  const c = new Card('about', W, h, theme, { period: 12, label: `About ${config.fullName}: ` + items.map((i) => i.message).join('; ') });
   const t = theme;
-  // window bar
-  [t.levels[4], t.levels[3], t.levels[2]].forEach((col, i) => c.add(`<rect x="${32 + i * 22}" y="26" width="13" height="13" rx="3" fill="${col}"/>`));
-  c.add(c.text(110, 37.5, `~/${config.username} $ git log --graph --oneline`, { size: 15, fill: t.muted }));
-  c.add(`<line x1="30" y1="60" x2="1250" y2="60" stroke="${t.border}"/>`);
-  const gxL = 52;
-  const y0 = top + 4, y1 = top + 4 + (items.length - 1) * rowH;
+  [t.levels[4], t.levels[3], t.levels[2]].forEach((col, i) => c.add(`<rect x="${PAD + i * 26}" y="30" width="16" height="16" rx="4" fill="${col}"/>`));
+  c.add(c.text(PAD + 92, 45, 'git log', { size: T.small, fill: t.muted }));
+  c.add(`<line x1="${PAD}" y1="70" x2="${W - PAD}" y2="70" stroke="${t.border}"/>`);
+  const gxL = PAD + 14;
+  const ys = [];
+  let y = top;
+  rows.forEach((r, i) => { ys.push(y); y += heights[i]; });
+  const y0 = ys[0] - 8, y1 = ys[ys.length - 1] - 8;
   const len = Math.max(1, y1 - y0);
-  c.add(`<line x1="${gxL}" y1="${y0}" x2="${gxL}" y2="${y1}" stroke="${t.levels[2]}" stroke-width="3" stroke-linecap="round" class="branch"/>`);
+  if (items.length > 1) c.add(`<line x1="${gxL}" y1="${y0}" x2="${gxL}" y2="${y1}" stroke="${t.levels[2]}" stroke-width="4" stroke-linecap="round" class="branch"/>`);
   const step = 0.55;
   c.css.push(`.branch{stroke-dasharray:${len};animation:branch ${c.period}s linear infinite}`,
     `@keyframes branch{0%{stroke-dashoffset:${len}}${r2(((0.3 + (items.length - 1) * step) / c.period) * 100)}%,89%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:${len}}}`);
   items.forEach((it, i) => {
-    const y = top + i * rowH;
+    const yy = ys[i];
     const hash = createHash('sha1').update(it.message).digest('hex').slice(0, 7);
     const d = 0.3 + i * step;
-    c.add(`<rect x="${gxL - 8}" y="${y - 4}" width="16" height="16" rx="3.5" fill="${i === 0 ? t.accent : t.levels[3]}" class="p ${c.d(d)}"/>`);
-    const parts = [c.text(84, y + 9, hash, { size: 17, weight: 700, fill: t.accent })];
-    let x = 84 + 8 * 17 * CHAR_W;
-    if (i === 0) {
-      const head = '(HEAD -> main)';
-      parts.push(c.text(x, y + 9, head, { size: 17, weight: 700, fill: t.strong }));
-      x += (head.length + 1) * 17 * CHAR_W;
-    }
-    const msgMax = Math.floor((1250 - 150 - x) / (17 * CHAR_W));
-    const msg = it.message.length > msgMax ? it.message.slice(0, msgMax - 1) + '…' : it.message;
-    parts.push(c.text(x, y + 9, msg, { size: 17 }));
-    parts.push(c.text(1248, y + 9, it.date, { size: 15, fill: t.muted, anchor: 'end' }));
+    c.add(`<rect x="${gxL - 11}" y="${yy - 19}" width="22" height="22" rx="5" fill="${i === 0 ? t.accent : t.levels[3]}" class="p ${c.d(d)}"/>`);
+    const x = PAD + 60;
+    const parts = [c.text(x, yy, hash, { size: 24, weight: 700, fill: t.accent }),
+      c.text(x + 8 * 24 * CHAR_W, yy, `· ${it.date}`, { size: T.small, fill: t.muted })];
+    rows[i].forEach((line, k) => parts.push(c.text(x, yy + 42 + k * 36, line, { size: T.body })));
     c.add(`<g class="fade ${c.d(d + 0.08)}">${parts.join('')}</g>`);
   });
   return c;
@@ -458,18 +485,18 @@ async function about(theme) {
 
 async function stack(theme) {
   const tools = (config.stack || []).slice(0, 16);
-  const per = 8, gap = 16, tile = (1280 - 80 - gap * (per - 1)) / per;
+  const per = 4, gap = 14, tile = (W - 2 * PAD - gap * (per - 1)) / per, tileH = 118;
   const rows = Math.ceil(tools.length / per);
-  const c = new Card('stack', 1280, 84 + rows * (tile + gap) + 18, theme, { period: 12, label: `Tech stack: ${tools.join(', ')}` });
+  const c = new Card('stack', W, 86 + rows * (tileH + gap) + 18, theme, { period: 12, label: `Tech stack: ${tools.join(', ')}` });
   const t = theme;
-  c.add(`<rect x="40" y="31" width="14" height="14" rx="3" fill="${t.accent}"/>`, c.text(66, 44, 'Stack', { size: 20, weight: 700 }),
-    c.text(1240, 44, `${tools.length} tools`, { size: 14, fill: t.muted, anchor: 'end' }));
+  titleRow(c, 'Stack', `${tools.length} tools`);
   tools.forEach((name, i) => {
-    const x = 40 + (i % per) * (tile + gap), y = 72 + Math.floor(i / per) * (tile + gap);
-    const label = name.length > 12 ? name.slice(0, 11) + '…' : name;
-    c.add(`<g class="flip ${c.d(0.15 + i * 0.12)}"><rect x="${r2(x)}" y="${y}" width="${r2(tile)}" height="${r2(tile)}" rx="10" fill="${t.levels[0]}" stroke="${t.border}"/>`,
-      icon(name, r2(x + tile / 2 - 22), y + 26, 44, t.name === 'dark' ? t.levels[4] : t.levels[4]),
-      c.text(x + tile / 2, y + tile - 22, label, { size: 14, weight: 700, anchor: 'middle' }), '</g>');
+    const x = PAD + (i % per) * (tile + gap), y = 86 + Math.floor(i / per) * (tileH + gap);
+    const fsz = Math.min(22, Math.floor((tile - 14) / (name.length * CHAR_W)));
+    const label = fsz >= 17 ? name : name.slice(0, Math.floor((tile - 14) / (17 * CHAR_W)) - 1) + '…';
+    c.add(`<g class="flip ${c.d(0.15 + i * 0.1)}"><rect x="${r2(x)}" y="${y}" width="${r2(tile)}" height="${tileH}" rx="10" fill="${t.levels[0]}" stroke="${t.border}"/>`,
+      icon(name, r2(x + tile / 2 - 22), y + 16, 44, t.levels[4]),
+      c.text(x + tile / 2, y + tileH - 20, label, { size: Math.max(17, fsz), weight: 700, anchor: 'middle' }), '</g>');
   });
   return c;
 }
@@ -477,53 +504,54 @@ async function stack(theme) {
 async function stats(theme) {
   const s = data.stats;
   const items = [['Commits', s.commits], ['PRs', s.prs], ['Issues', s.issues], ['Stars', s.stars], ['Repos', s.repos]];
-  const c = new Card('stats', 630, 420, theme, { period: 12, sample: SAMPLE, label: 'GitHub stats: ' + items.map(([k, v]) => `${k} ${v}`).join(', ') + (SAMPLE ? ' (sample data)' : '') });
+  const c = new Card('stats', W, 480, theme, { period: 12, sample: SAMPLE, label: 'GitHub stats: ' + items.map(([k, v]) => `${k} ${v}`).join(', ') + (SAMPLE ? ' (sample data)' : '') });
   const t = theme;
-  c.add(`<rect x="32" y="31" width="14" height="14" rx="3" fill="${t.accent}"/>`, c.text(58, 44, 'Stats', { size: 20, weight: 700 }));
-  if (!SAMPLE) c.add(c.text(58, 66, 'last year of commits · all-time PRs and issues', { size: 12, fill: t.muted }));
+  titleRow(c, 'Stats');
+  c.add(c.text(PAD, 92, 'commits: last 12 months', { size: T.small, fill: t.muted }));
   const max = Math.max(1, ...items.map(([, v]) => v));
-  const maxBlocks = 8, bs = 22, bg = 4, base = 352;
-  const spacing = (630 - 64) / items.length;
+  const maxBlocks = 7, bs = 26, bg = 5, base = 400;
+  const spacing = (W - 2 * PAD) / items.length;
   items.forEach(([label, v], i) => {
     const blocks = v <= 0 ? 0 : Math.max(1, Math.round(1 + (maxBlocks - 1) * Math.log10(v + 1) / Math.log10(max + 1)));
-    const cx = 32 + spacing * i + spacing / 2;
+    const cx = PAD + spacing * i + spacing / 2;
     for (let b = 0; b < blocks; b++) {
       const shade = t.levels[Math.min(4, 1 + Math.floor((b / maxBlocks) * 4))];
       for (let k = 0; k < 2; k++) {
-        c.add(`<rect x="${r2(cx - bs - bg / 2 + k * (bs + bg))}" y="${base - (b + 1) * (bs + bg)}" width="${bs}" height="${bs}" rx="4" fill="${shade}" class="drop ${c.d(0.2 + i * 0.18 + b * 0.13 + k * 0.04)}"/>`);
+        c.add(`<rect x="${r2(cx - bs - bg / 2 + k * (bs + bg))}" y="${base - (b + 1) * (bs + bg)}" width="${bs}" height="${bs}" rx="5" fill="${shade}" class="drop ${c.d(0.2 + i * 0.18 + b * 0.13 + k * 0.04)}"/>`);
       }
     }
-    const topY = base - blocks * (bs + bg) - 14;
-    c.add(c.text(cx, topY, fmt(v), { size: 22, weight: 700, anchor: 'middle', cls: `fade ${c.d(0.3 + i * 0.18 + blocks * 0.13)}` }));
-    c.add(`<line x1="${r2(cx - 34)}" y1="${base + 6}" x2="${r2(cx + 34)}" y2="${base + 6}" stroke="${t.border}" stroke-width="2"/>`);
-    c.add(c.text(cx, base + 34, label, { size: 15, fill: t.muted, anchor: 'middle' }));
+    const topY = base - blocks * (bs + bg) - 16;
+    c.add(c.text(cx, topY, fmt(v), { size: T.big, weight: 700, anchor: 'middle', cls: `fade ${c.d(0.3 + i * 0.18 + blocks * 0.13)}` }));
+    c.add(`<line x1="${r2(cx - 50)}" y1="${base + 8}" x2="${r2(cx + 50)}" y2="${base + 8}" stroke="${t.border}" stroke-width="2"/>`);
+    c.add(c.text(cx, base + 46, label, { size: T.body, fill: t.muted, anchor: 'middle' }));
   });
   return c;
 }
 
 async function languages(theme) {
   const langs = languagePercents(data.languages || []);
-  const c = new Card('languages', 630, 420, theme, { period: 12, sample: SAMPLE, label: 'Top languages: ' + langs.map((l) => `${l.name} ${l.pct}%`).join(', ') + (SAMPLE ? ' (sample data)' : '') });
+  const c = new Card('languages', W, 470, theme, { period: 12, sample: SAMPLE, label: 'Top languages: ' + langs.map((l) => `${l.name} ${l.pct}%`).join(', ') + (SAMPLE ? ' (sample data)' : '') });
   const t = theme;
   const palette = [t.levels[4], t.levels[3], t.levels[2], t.levels[1], t.other];
-  if (t.name === 'dark') palette.splice(0, 4, t.levels[4], t.levels[3], t.levels[2], t.levels[1]);
-  c.add(`<rect x="32" y="31" width="14" height="14" rx="3" fill="${t.accent}"/>`, c.text(58, 44, 'Languages', { size: 20, weight: 700 }),
-    c.text(58, 66, '1 square = 1% of my code', { size: 12, fill: t.muted }));
+  titleRow(c, 'Languages');
+  c.add(c.text(PAD, 92, '1 square = 1% of my code', { size: T.small, fill: t.muted }));
   const colors = [];
   langs.forEach((l, i) => { for (let k = 0; k < l.pct; k++) colors.push(l.name === 'Other' ? t.other : palette[i]); });
   while (colors.length < 100) colors.push(t.levels[0]);
-  const gx = 40, gy = 96, p = 27, s = 23;
+  const gx = PAD, gy = 124, p = 32, s = 27;
   for (let i = 0; i < 100; i++) {
     const x = i % 10, y = Math.floor(i / 10);
-    c.add(`<rect x="${gx + x * p}" y="${gy + y * p}" width="${s}" height="${s}" rx="4" fill="${colors[i]}" class="p ${c.d(0.2 + i * 0.022)}"/>`);
+    c.add(`<rect x="${gx + x * p}" y="${gy + y * p}" width="${s}" height="${s}" rx="5" fill="${colors[i]}" class="p ${c.d(0.2 + i * 0.022)}"/>`);
   }
+  const lx = gx + 10 * p + 34;
   langs.forEach((l, i) => {
-    const y = 112 + i * 44;
-    c.add(`<g class="fade ${c.d(0.4 + i * 0.25)}"><rect x="352" y="${y - 15}" width="18" height="18" rx="4" fill="${l.name === 'Other' ? t.other : palette[i]}"/>`,
-      c.text(382, y, l.name.length > 13 ? l.name.slice(0, 12) + '…' : l.name, { size: 16 }),
-      c.text(598, y, `${l.pct}%`, { size: 16, weight: 700, anchor: 'end' }), '</g>');
+    const y = gy + 30 + i * 62;
+    const maxC = Math.floor((W - PAD - lx - 40 - 4 * 30 * CHAR_W) / (28 * CHAR_W));
+    c.add(`<g class="fade ${c.d(0.4 + i * 0.25)}"><rect x="${lx}" y="${y - 22}" width="24" height="24" rx="5" fill="${l.name === 'Other' ? t.other : palette[i]}"/>`,
+      c.text(lx + 38, y, l.name.length > maxC ? l.name.slice(0, maxC - 1) + '…' : l.name, { size: 28 }),
+      c.text(W - PAD, y, `${l.pct}%`, { size: 28, weight: 700, anchor: 'end' }), '</g>');
   });
-  if (!langs.length) c.add(c.text(450, 200, 'No language data yet', { size: 14, fill: t.muted, anchor: 'middle' }));
+  if (!langs.length) c.add(c.text(W / 2, 260, 'No language data yet', { size: T.body, fill: t.muted, anchor: 'middle' }));
   return c;
 }
 
@@ -532,87 +560,99 @@ async function streak(theme) {
   const lv = levelsFor(cal);
   const { best, cur } = streaks(cal);
   const total = data.totalContributions ?? cal.reduce((a, d) => a + d.count, 0);
-  const c = new Card('streak', 1280, 316, theme, { period: 14, sample: SAMPLE,
+  const c = new Card('streak', W, 460, theme, { period: 14, sample: SAMPLE,
     label: `Contributions: ${total} in the last year. Current streak ${cur.len} days. Longest streak ${best.len} days.` + (SAMPLE ? ' (sample data)' : '') });
   const t = theme;
-  c.add(`<rect x="40" y="31" width="14" height="14" rx="3" fill="${t.accent}"/>`, c.text(66, 44, 'Streak', { size: 20, weight: 700 }));
-  const gx = 64, gy = 104, p = 15, s = 12;
+  titleRow(c, 'Streak');
   const first = cal.length ? parseDay(cal[0].date) : new Date();
   const offset = first.getUTCDay();
+  const weeks = Math.max(1, Math.ceil((cal.length + offset) / 7));
+  const gx = PAD + 54, gy = 124;
+  const p = r2((W - PAD - gx) / weeks), s = r2(p * 0.8);
   const bestStart = best.start ? cal.findIndex((d) => d.date === best.start) : -1;
   const stepS = best.len ? Math.min(0.12, 4 / best.len) : 0;
   const litAt = 2.2;
-  const lastMonthCol = -10;
-  let prevMonth = -1, lastLabelCol = lastMonthCol;
-  ['Mon', 'Wed', 'Fri'].forEach((d, i) => c.add(c.text(gx - 10, gy + (1 + i * 2) * p + 10, d, { size: 11, fill: t.muted, anchor: 'end' })));
+  let prevMonth = -1, lastLabelCol = -10;
+  const minGap = Math.ceil((3 * T.small * CHAR_W + 8) / p);
+  ['Mon', 'Wed', 'Fri'].forEach((d, i) => c.add(c.text(gx - 8, gy + (1 + i * 2) * p + s, d, { size: 22, fill: t.muted, anchor: 'end' })));
   const lit = [];
   cal.forEach((d, i) => {
     const idx = i + offset, col = Math.floor(idx / 7), row = idx % 7;
     const day = parseDay(d.date);
     if (row === 0 || i === 0) {
       const m = day.getUTCMonth();
-      if (m !== prevMonth && col - lastLabelCol >= 3) { c.add(c.text(gx + col * p, gy - 12, MONTHS[m], { size: 11, fill: t.muted })); lastLabelCol = col; }
+      if (m !== prevMonth && m % 2 === 0 && col - lastLabelCol >= minGap && col <= weeks - 3) { c.add(c.text(gx + col * p, gy - 12, MONTHS[m], { size: T.tiny, fill: t.muted })); lastLabelCol = col; }
       prevMonth = m;
     }
-    const x = gx + col * p, y = gy + row * p;
-    c.add(`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="2.4" fill="${t.levels[lv[i]]}" class="p ${c.d(col * 0.028 + row * 0.01)}"/>`);
+    const x = r2(gx + col * p), y = r2(gy + row * p);
+    c.add(`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="2" fill="${t.levels[lv[i]]}" class="p ${c.d(col * 0.028 + row * 0.01)}"/>`);
     if (bestStart >= 0 && i >= bestStart && i < bestStart + best.len) lit.push([x, y, i - bestStart]);
   });
   const glow = t.glow;
-  lit.forEach(([x, y, k]) => c.add(`<rect x="${x - 1}" y="${y - 1}" width="${s + 2}" height="${s + 2}" rx="3" fill="${t.accent}" stroke="${glow}" stroke-width="1.2" class="lit ${c.d(litAt + k * stepS)}"/>`));
+  lit.forEach(([x, y, k]) => c.add(`<rect x="${r2(x - 1)}" y="${r2(y - 1)}" width="${r2(s + 2)}" height="${r2(s + 2)}" rx="2.5" fill="${t.accent}" stroke="${glow}" stroke-width="1.2" class="lit ${c.d(litAt + k * stepS)}"/>`));
   c.css.push(`.lit{animation:lit ${c.period}s ease-out infinite backwards}`,
     `@keyframes lit{0%{opacity:0;transform:scale(.6)}2%{opacity:1;transform:scale(1.25)}4%{opacity:1;transform:scale(1)}86%{opacity:1;transform:scale(1)}91%,100%{opacity:0;transform:scale(1)}}`);
   // legend
-  const legY = gy + 7 * p + 22;
-  c.add(c.text(gx, legY + 10, 'Less', { size: 11, fill: t.muted }));
-  t.levels.forEach((col, i) => c.add(`<rect x="${gx + 40 + i * 15}" y="${legY}" width="12" height="12" rx="2.4" fill="${col}"/>`));
-  c.add(c.text(gx + 40 + 5 * 15 + 6, legY + 10, 'More', { size: 11, fill: t.muted }));
-  c.add(`<g class="fade ${c.d(litAt)}"><rect x="${gx + 170}" y="${legY - 1}" width="14" height="14" rx="3" fill="${t.accent}" stroke="${glow}" stroke-width="1.2"/>`, c.text(gx + 192, legY + 10, 'longest streak', { size: 11, fill: t.muted }), '</g>');
-  // numbers
-  const px = 900;
-  const firstDay = cal.length ? cal[0].date : null, lastDay = cal.length ? cal[cal.length - 1].date : null;
+  const legY = gy + 7 * p + 26;
+  const tw = (str) => str.length * T.tiny * CHAR_W;
+  const lx0 = PAD;
+  c.add(c.text(lx0, legY + 16, 'Less', { size: T.tiny, fill: t.muted }));
+  const sq0 = lx0 + tw('Less') + 12;
+  t.levels.forEach((col, i) => c.add(`<rect x="${r2(sq0 + i * 24)}" y="${legY}" width="19" height="19" rx="3.5" fill="${col}"/>`));
+  const moreX = sq0 + 5 * 24 + 8;
+  c.add(c.text(moreX, legY + 16, 'More', { size: T.tiny, fill: t.muted }));
+  const litX = moreX + tw('More') + 36;
+  c.add(`<g class="fade ${c.d(litAt)}"><rect x="${r2(litX)}" y="${legY}" width="19" height="19" rx="3.5" fill="${t.accent}" stroke="${glow}" stroke-width="1.2"/>`,
+    c.text(litX + 31, legY + 16, 'longest streak', { size: T.tiny, fill: t.muted }), '</g>');
+  // numbers, in three columns under the calendar
   const blocks = [
-    ['Total contributions', fmt(total), firstDay ? niceRange(firstDay, lastDay) : ''],
-    ['Current streak', `${cur.len} ${cur.len === 1 ? 'day' : 'days'}`, niceRange(cur.start, cur.end)],
-    ['Longest streak', `${best.len} ${best.len === 1 ? 'day' : 'days'}`, niceRange(best.start, best.end)],
+    ['Contributions', fmt(total), 'last 12 months'],
+    ['Current streak', `${cur.len} ${cur.len === 1 ? 'day' : 'days'}`, shortRange(cur.start, cur.end)],
+    ['Longest streak', `${best.len} ${best.len === 1 ? 'day' : 'days'}`, shortRange(best.start, best.end)],
   ];
-  c.add(`<line x1="${px - 30}" y1="84" x2="${px - 30}" y2="290" stroke="${t.border}"/>`);
+  const top = legY + 50;
+  c.add(`<line x1="${PAD}" y1="${top}" x2="${W - PAD}" y2="${top}" stroke="${t.border}"/>`);
+  const colW = (W - 2 * PAD) / 3;
   blocks.forEach(([k, v, sub], i) => {
-    const y = 104 + i * 66;
-    c.add(`<g class="fade ${c.d(0.5 + i * 0.3)}">`, c.text(px, y, k, { size: 13, fill: t.muted }),
-      c.text(px, y + 30, v, { size: 26, weight: 700, fill: i === 2 ? t.accent : t.text }),
-      c.text(1244, y + 30, sub, { size: 12, fill: t.muted, anchor: 'end' }), '</g>');
+    const x = PAD + i * colW;
+    c.add(`<g class="fade ${c.d(0.5 + i * 0.3)}">`, c.text(x, top + 40, k, { size: T.tiny, fill: t.muted }),
+      c.text(x, top + 86, v, { size: T.big, weight: 700, fill: i === 2 ? t.accent : t.text }),
+      c.text(x, top + 124, sub, { size: T.tiny, fill: t.muted }), '</g>');
   });
+  c.h = top + 152;
   return c;
 }
 
 async function projectsHeading(theme) {
-  const c = new Card('projects', 1280, 96, theme, { period: 12, label: 'Projects' });
+  const c = new Card('projects', W, 100, theme, { period: 12, label: 'Projects' });
   const t = theme;
-  for (let i = 0; i < 4; i++) c.add(`<rect x="${40 + i * 18}" y="34" width="14" height="14" rx="3" fill="${t.levels[4 - i]}" class="p ${c.d(i * 0.12)}"/>`);
-  c.add(c.text(124, 48, 'Projects', { size: 22, weight: 700, cls: `fade ${c.d(0.3)}` }));
-  c.add(c.text(1240, 48, 'click a card to open the repo', { size: 14, fill: t.muted, anchor: 'end', cls: `fade ${c.d(0.5)}` }));
+  for (let i = 0; i < 4; i++) c.add(`<rect x="${PAD + i * 24}" y="34" width="18" height="18" rx="4" fill="${t.levels[4 - i]}" class="p ${c.d(i * 0.12)}"/>`);
+  c.add(c.text(PAD + 112, 52, 'Projects', { size: T.title, weight: 700, cls: `fade ${c.d(0.3)}` }));
+  c.add(c.text(W - PAD, 51, 'tap one to open it', { size: T.small, fill: t.muted, anchor: 'end', cls: `fade ${c.d(0.5)}` }));
   return c;
 }
 
 async function project(theme, p, i) {
-  const c = new Card(`project-${i + 1}`, 630, 200, theme, { period: 12, label: `${p.name}: ${p.description} (${p.language})` });
+  const descChars = Math.floor((W - 2 * PAD) / (T.body * CHAR_W));
+  const desc = wrap(p.description, descChars, 2);
+  const by = 120 + desc.length * 38 + 30;
+  const c = new Card(`project-${i + 1}`, W, by + 34, theme, { period: 12, label: `${p.name}: ${p.description} (${p.language})` });
   const t = theme;
-  for (let k = 0; k < 20; k++) {
+  for (let k = 0; k < 6; k++) {
     const L = 1 + ((k * 7 + i * 3) % 4);
-    c.add(`<rect x="${32 + k * 14}" y="28" width="10" height="10" rx="2" fill="${t.levels[L]}" class="p ${c.d(k * 0.04)}"/>`);
+    c.add(`<rect x="${PAD + k * 22}" y="30" width="16" height="16" rx="3.5" fill="${t.levels[L]}" class="p ${c.d(k * 0.06)}"/>`);
   }
-  c.add(c.text(598, 38, '↗', { size: 18, fill: t.muted, anchor: 'end' }));
-  c.add(`<g class="fade ${c.d(0.5)}">`, c.text(32, 78, p.name.length > 30 ? p.name.slice(0, 29) + '…' : p.name, { size: 24, weight: 700 }), '</g>');
-  wrap(p.description, 52, 2).forEach((line, k) => c.add(c.text(32, 110 + k * 24, line, { size: 16, fill: t.muted, cls: `fade ${c.d(0.65 + k * 0.1)}` })));
-  const by = 168;
-  c.add(`<g class="fade ${c.d(0.9)}"><rect x="32" y="${by - 11}" width="12" height="12" rx="2.5" fill="${t.accent}"/>`, c.text(52, by, p.language, { size: 14 }), '</g>');
-  let x = 52 + p.language.length * 14 * CHAR_W + 22;
-  (p.tags || []).slice(0, 3).forEach((tag, k) => {
-    const w = tag.length * 13 * CHAR_W + 18;
-    c.add(`<g class="fade ${c.d(1 + k * 0.1)}"><rect x="${r2(x)}" y="${by - 16}" width="${r2(w)}" height="22" rx="5" fill="${t.levels[0]}" stroke="${t.border}"/>`,
-      c.text(x + w / 2, by - 1, tag, { size: 13, fill: t.muted, anchor: 'middle' }), '</g>');
-    x += w + 8;
+  c.add(c.text(W - PAD, 48, '↗', { size: 30, fill: t.accent, anchor: 'end' }));
+  c.add(`<g class="fade ${c.d(0.5)}">`, c.text(PAD, 96, p.name.length > 34 ? p.name.slice(0, 33) + '…' : p.name, { size: T.title, weight: 700 }), '</g>');
+  desc.forEach((line, k) => c.add(c.text(PAD, 140 + k * 38, line, { size: T.body, fill: t.muted, cls: `fade ${c.d(0.65 + k * 0.1)}` })));
+  c.add(`<g class="fade ${c.d(0.9)}"><rect x="${PAD}" y="${by - 17}" width="18" height="18" rx="4" fill="${t.accent}"/>`, c.text(PAD + 28, by, p.language, { size: T.small, weight: 700 }), '</g>');
+  let x = PAD + 28 + p.language.length * T.small * CHAR_W + 24;
+  (p.tags || []).filter((tag) => tag.toLowerCase() !== String(p.language).toLowerCase()).slice(0, 3).forEach((tag, k) => {
+    const w = tag.length * T.tiny * CHAR_W + 24;
+    if (x + w > W - PAD) return;
+    c.add(`<g class="fade ${c.d(1 + k * 0.1)}"><rect x="${r2(x)}" y="${by - 26}" width="${r2(w)}" height="34" rx="7" fill="${t.levels[0]}" stroke="${t.border}"/>`,
+      c.text(x + w / 2, by - 2, tag, { size: T.tiny, fill: t.text, anchor: 'middle' }), '</g>');
+    x += w + 10;
   });
   return c;
 }
@@ -628,29 +668,31 @@ function linkList() {
 }
 
 async function linkButton(theme, l, i) {
-  const c = new Card(`link-${l.key}`, 300, 84, theme, { period: 12, label: l.label });
+  const c = new Card(`link-${l.key}`, 400, 130, theme, { period: 12, label: l.label });
   const t = theme;
-  c.add(`<rect x="22" y="20" width="44" height="44" rx="9" fill="${t.levels[0]}" stroke="${t.border}" class="p ${c.d(0.1 + i * 0.15)}"/>`,
-    `<g class="p ${c.d(0.2 + i * 0.15)}">${icon(l.icon, 32, 30, 24, t.name === 'dark' ? t.levels[4] : t.levels[4])}</g>`,
-    c.text(84, 49, l.label, { size: 20, weight: 700, cls: `fade ${c.d(0.35 + i * 0.15)}` }),
-    c.text(276, 49, '→', { size: 20, fill: t.accent, anchor: 'end', cls: `fade ${c.d(0.5 + i * 0.15)}` }));
+  c.add(`<rect x="24" y="29" width="72" height="72" rx="14" fill="${t.levels[0]}" stroke="${t.border}" class="p ${c.d(0.1 + i * 0.15)}"/>`,
+    `<g class="p ${c.d(0.2 + i * 0.15)}">${icon(l.icon, 40, 45, 40, t.levels[4])}</g>`,
+    c.text(118, 78, l.label, { size: 36, weight: 700, cls: `fade ${c.d(0.35 + i * 0.15)}` }),
+    c.text(376, 78, '→', { size: 34, fill: t.accent, anchor: 'end', cls: `fade ${c.d(0.5 + i * 0.15)}` }));
   return c;
 }
 
 async function footer(theme) {
-  const c = new Card('footer', 1280, 200, theme, { period: 12, label: 'git push origin main. Everything up-to-date.' });
+  const c = new Card('footer', W, 250, theme, { period: 12, label: 'git push origin main. Everything up-to-date.' });
   const t = theme;
   const cmd = 'git push origin main';
-  const cmdW = (cmd.length + 2) * 20 * CHAR_W;
-  c.add(`<defs><clipPath id="type"><rect class="typing" x="40" y="30" width="${r2(cmdW + 20)}" height="40"/></clipPath></defs>`);
-  c.add(`<g clip-path="url(#type)">`, c.text(40, 60, '$', { size: 20, weight: 700, fill: t.accent }), c.text(64, 60, cmd, { size: 20, weight: 700 }), '</g>');
+  const fs = 30;
+  const cmdW = (cmd.length + 2) * fs * CHAR_W;
+  c.add(`<defs><clipPath id="type"><rect class="typing" x="${PAD}" y="30" width="${r2(cmdW + 20)}" height="50"/></clipPath></defs>`);
+  c.add(`<g clip-path="url(#type)">`, c.text(PAD, 66, '$', { size: fs, weight: 700, fill: t.accent }), c.text(PAD + 36, 66, cmd, { size: fs, weight: 700 }), '</g>');
   c.css.push(`.typing{transform-box:fill-box;transform-origin:left center;animation:type ${c.period}s steps(${cmd.length + 2}) infinite}`,
     `@keyframes type{0%{transform:scaleX(0)}12%,89%{transform:scaleX(1)}93%,100%{transform:scaleX(0)}}`);
-  const n = 46, bx = 40, by = 92, bp = 25, bsz = 21;
-  for (let k = 0; k < n; k++) c.add(`<rect x="${bx + k * bp}" y="${by}" width="${bsz}" height="${bsz}" rx="3.5" fill="${t.levels[Math.min(4, 1 + Math.floor((k / n) * 4))]}" class="p ${c.d(1.5 + k * 0.045)}"/>`);
-  c.add(c.text(bx + n * bp - 4 + 10, by + 16, '100%', { size: 14, fill: t.muted, cls: `fade ${c.d(3.7)}` }));
-  c.add(`<g class="fade ${c.d(3.9)}">`, c.text(40, 160, 'Everything up-to-date', { size: 20, weight: 700, fill: t.accent }),
-    c.text(1240, 160, 'built from squares · updates every day', { size: 13, fill: t.muted, anchor: 'end' }), '</g>');
+  const bp = 30, bsz = 25, by = 100;
+  const n = Math.floor((W - 2 * PAD - 80) / bp);
+  for (let k = 0; k < n; k++) c.add(`<rect x="${PAD + k * bp}" y="${by}" width="${bsz}" height="${bsz}" rx="4.5" fill="${t.levels[Math.min(4, 1 + Math.floor((k / n) * 4))]}" class="p ${c.d(1.5 + k * 0.07)}"/>`);
+  c.add(c.text(W - PAD, by + 21, '100%', { size: T.small, weight: 700, fill: t.muted, anchor: 'end', cls: `fade ${c.d(3.7)}` }));
+  c.add(`<g class="fade ${c.d(3.9)}">`, c.text(PAD, 180, 'Everything up-to-date', { size: 30, weight: 700, fill: t.accent }),
+    c.text(PAD, 220, 'built from squares · updates every day', { size: T.small, fill: t.muted }), '</g>');
   return c;
 }
 
@@ -695,15 +737,17 @@ ${pic('about', '100%', labels.about)}
 
 ${pic('stack', '100%', labels.stack)}
 
-${pic('stats', '49%', labels.stats)} ${pic('languages', '49%', labels.languages)}
+${pic('stats', '100%', labels.stats)}
+
+${pic('languages', '100%', labels.languages)}
 
 ${pic('streak', '100%', labels.streak)}
 
 ${pic('projects', '100%', 'Projects')}
 
-${projects.map((p, i) => `<a href="${esc(p.url)}">${pic(`project-${i + 1}`, '49%', labels[`project-${i + 1}`])}</a>`).reduce((acc, s, i) => acc + s + (i % 2 ? '\n\n' : ' '), '').trim()}
+${projects.map((p, i) => `<a href="${esc(p.url)}">${pic(`project-${i + 1}`, '100%', labels[`project-${i + 1}`])}</a>`).join('\n\n')}
 
-${links.map((l) => `<a href="${esc(l.url)}">${pic(`link-${l.key}`, '23%', l.label)}</a>`).join(' ')}
+${links.map((l, i) => `<a href="${esc(l.url)}">${pic(`link-${l.key}`, '49%', l.label)}</a>` + (i % 2 ? '\n\n' : ' ')).join('').trim()}
 
 ${pic('footer', '100%', labels.footer)}
 
