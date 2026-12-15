@@ -12,20 +12,20 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @keyframes fade{0%{opacity:0}5%{opacity:1}88%{opacity:1}93%{opacity:0}100%{opacity:0}}
 @keyframes flip{0%{opacity:0;transform:scaleX(0)}4%{opacity:1;transform:scaleX(1)}88%{opacity:1;transform:scaleX(1)}93%{opacity:0;transform:scaleX(0)}100%{opacity:0;transform:scaleX(0)}}
 @keyframes drop{0%{opacity:0;transform:translateY(-70px)}4%{opacity:1;transform:translateY(0)}88%{opacity:1;transform:translateY(0)}93%{opacity:0;transform:translateY(-12px)}100%{opacity:0;transform:translateY(-70px)}}
-@keyframes g0{0%,24%{fill:#EBEDF0}34%,89%{fill:#EBEDF0}96%,100%{fill:#EBEDF0}}
-@keyframes n0{0%,26%{fill:#EBEDF0}31%,89%{fill:#30A14E}96%,100%{fill:#EBEDF0}}
+@keyframes g0{0%,6%{fill:#EBEDF0}14%,90%{fill:#EBEDF0}96%,100%{fill:#EBEDF0}}
+@keyframes n0{0%,7%{fill:#EBEDF0}11%,90%{fill:#30A14E}96%,100%{fill:#EBEDF0}}
 .g0{animation:g0 13s ease-in-out infinite backwards}.n0{animation:n0 13s ease-in-out infinite backwards}
-@keyframes g1{0%,24%{fill:#9BE9A8}34%,89%{fill:#EBEDF0}96%,100%{fill:#9BE9A8}}
-@keyframes n1{0%,26%{fill:#9BE9A8}31%,89%{fill:#30A14E}96%,100%{fill:#9BE9A8}}
+@keyframes g1{0%,6%{fill:#9BE9A8}14%,90%{fill:#EBEDF0}96%,100%{fill:#9BE9A8}}
+@keyframes n1{0%,7%{fill:#9BE9A8}11%,90%{fill:#30A14E}96%,100%{fill:#9BE9A8}}
 .g1{animation:g1 13s ease-in-out infinite backwards}.n1{animation:n1 13s ease-in-out infinite backwards}
-@keyframes g2{0%,24%{fill:#40C463}34%,89%{fill:#EBEDF0}96%,100%{fill:#40C463}}
-@keyframes n2{0%,26%{fill:#40C463}31%,89%{fill:#30A14E}96%,100%{fill:#40C463}}
+@keyframes g2{0%,6%{fill:#40C463}14%,90%{fill:#EBEDF0}96%,100%{fill:#40C463}}
+@keyframes n2{0%,7%{fill:#40C463}11%,90%{fill:#30A14E}96%,100%{fill:#40C463}}
 .g2{animation:g2 13s ease-in-out infinite backwards}.n2{animation:n2 13s ease-in-out infinite backwards}
-@keyframes g3{0%,24%{fill:#30A14E}34%,89%{fill:#EBEDF0}96%,100%{fill:#30A14E}}
-@keyframes n3{0%,26%{fill:#30A14E}31%,89%{fill:#30A14E}96%,100%{fill:#30A14E}}
+@keyframes g3{0%,6%{fill:#30A14E}14%,90%{fill:#EBEDF0}96%,100%{fill:#30A14E}}
+@keyframes n3{0%,7%{fill:#30A14E}11%,90%{fill:#30A14E}96%,100%{fill:#30A14E}}
 .g3{animation:g3 13s ease-in-out infinite backwards}.n3{animation:n3 13s ease-in-out infinite backwards}
-@keyframes g4{0%,24%{fill:#216E39}34%,89%{fill:#EBEDF0}96%,100%{fill:#216E39}}
-@keyframes n4{0%,26%{fill:#216E39}31%,89%{fill:#30A14E}96%,100%{fill:#216E39}}
+@keyframes g4{0%,6%{fill:#216E39}14%,90%{fill:#EBEDF0}96%,100%{fill:#216E39}}
+@keyframes n4{0%,7%{fill:#216E39}11%,90%{fill:#30A14E}96%,100%{fill:#216E39}}
 .g4{animation:g4 13s ease-in-out infinite backwards}.n4{animation:n4 13s ease-in-out infinite backwards}
 .sweep{animation:sweep 13s ease-in-out infinite}
 @keyframes sweep{0%,40%{opacity:0;transform:translateX(0)}43%{opacity:1}60%{opacity:1;transform:translateX(567.96px)}61%,100%{opacity:0;transform:translateX(567.96px)}}

@@ -420,8 +420,8 @@ async function header(theme, avatar) {
   const lv = t.levels;
   const nameFill = t.name === 'dark' ? t.levels[4] : t.levels[3];
   for (let L = 0; L < 5; L++) {
-    c.css.push(`@keyframes g${L}{0%,24%{fill:${lv[L]}}34%,89%{fill:${lv[0]}}96%,100%{fill:${lv[L]}}}`);
-    c.css.push(`@keyframes n${L}{0%,26%{fill:${lv[L]}}31%,89%{fill:${nameFill}}96%,100%{fill:${lv[L]}}}`);
+    c.css.push(`@keyframes g${L}{0%,6%{fill:${lv[L]}}14%,90%{fill:${lv[0]}}96%,100%{fill:${lv[L]}}}`);
+    c.css.push(`@keyframes n${L}{0%,7%{fill:${lv[L]}}11%,90%{fill:${nameFill}}96%,100%{fill:${lv[L]}}}`);
     c.css.push(`.g${L}{animation:g${L} ${c.period}s ease-in-out infinite backwards}.n${L}{animation:n${L} ${c.period}s ease-in-out infinite backwards}`);
   }
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
@@ -728,30 +728,32 @@ for (const [id, build] of builders) {
   }
 }
 
+// Fixed widths: wide screens show the cards at a sensible size, and GitHub's max-width:100% shrinks them to fit a phone.
+const CARD_W = '600', LINK_W = '296';
 const pic = (id, width, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${id}-dark.svg"><img alt="${esc(alt)}" src="profile/cards/${id}-light.svg" width="${width}"></picture>`;
 const projects = (config.projects || []).slice(0, 4);
 const readme = `<!-- Made by profile/render.mjs. Edit profile/config.json, not this file. -->
 <div align="center">
 
-${pic('header', '100%', labels.header)}
+${pic('header', CARD_W, labels.header)}
 
-${pic('about', '100%', labels.about)}
+${pic('about', CARD_W, labels.about)}
 
-${pic('stack', '100%', labels.stack)}
+${pic('stack', CARD_W, labels.stack)}
 
-${pic('stats', '100%', labels.stats)}
+${pic('stats', CARD_W, labels.stats)}
 
-${pic('languages', '100%', labels.languages)}
+${pic('languages', CARD_W, labels.languages)}
 
-${pic('streak', '100%', labels.streak)}
+${pic('streak', CARD_W, labels.streak)}
 
-${pic('projects', '100%', 'Projects')}
+${pic('projects', CARD_W, 'Projects')}
 
-${projects.map((p, i) => `<a href="${esc(p.url)}">${pic(`project-${i + 1}`, '100%', labels[`project-${i + 1}`])}</a>`).join('\n\n')}
+${projects.map((p, i) => `<a href="${esc(p.url)}">${pic(`project-${i + 1}`, CARD_W, labels[`project-${i + 1}`])}</a>`).join('\n\n')}
 
-${links.map((l, i) => `<a href="${esc(l.url)}">${pic(`link-${l.key}`, '49%', l.label)}</a>` + (i % 2 ? '\n\n' : ' ')).join('').trim()}
+${links.map((l, i) => `<a href="${esc(l.url)}">${pic(`link-${l.key}`, LINK_W, l.label)}</a>` + (i % 2 ? '\n\n' : ' ')).join('').trim()}
 
-${pic('footer', '100%', labels.footer)}
+${pic('footer', CARD_W, labels.footer)}
 
 </div>
 `;
