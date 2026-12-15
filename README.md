@@ -1,68 +1,24 @@
+<!-- Made by profile/render.mjs. Edit profile/config.json, not this file. -->
 <div align="center">
 
-# Ayham Kalsam
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img alt="Ayham Kalsam: Full-stack developer who builds web apps with AI built in, Philippines" src="profile/cards/header-light.svg" width="100%"></picture>
 
-**Full-Stack Developer | AI Integration | Software Engineering**
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img alt="About Ayham Kalsam: build AI HQ, a bilingual workspace for a team of AI agents; learn Supabase row-level security and Three.js; ship germanexpertsksa.com with a Gemini AI assistant; init: start BSIT and write my first lines of code" src="profile/cards/about-light.svg" width="100%"></picture>
 
-[LinkedIn](https://www.linkedin.com/in/ayham-kalsam-3b518730b/) &nbsp;·&nbsp; [Email](mailto:Ayham.kalsam@gmail.com) &nbsp;·&nbsp; [GitHub](https://github.com/iamayham)
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img alt="Tech stack: TypeScript, JavaScript, React, Next.js, Node.js, Express, PHP, Java, Tailwind CSS, PostgreSQL, MySQL, MongoDB, Prisma, Supabase, Docker, Vercel" src="profile/cards/stack-light.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img alt="GitHub stats: Commits 640, PRs 38, Issues 17, Stars 24, Repos 15 (sample data)" src="profile/cards/stats-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img alt="Top languages: TypeScript 42%, PHP 26%, JavaScript 19%, CSS 8%, Other 5% (sample data)" src="profile/cards/languages-light.svg" width="49%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img alt="Contributions: 757 in the last year. Current streak 5 days. Longest streak 13 days. (sample data)" src="profile/cards/streak-light.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img alt="Projects" src="profile/cards/projects-light.svg" width="100%"></picture>
+
+<a href="https://github.com/iamayham/StudyGenie"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img alt="StudyGenie: AI study assistant that turns notes into summaries, quizzes and explanations. (JavaScript)" src="profile/cards/project-1-light.svg" width="49%"></picture></a> <a href="https://github.com/iamayham/TechStore"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img alt="TechStore: Full-stack e-commerce store with cart, checkout and an admin dashboard. (TypeScript)" src="profile/cards/project-2-light.svg" width="49%"></picture></a>
+
+<a href="https://github.com/iamayham/expense-tracker"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img alt="expense-tracker: Personal finance app with charts, custom categories and email OTP reset. (PHP)" src="profile/cards/project-3-light.svg" width="49%"></picture></a> <a href="https://github.com/iamayham/BOOK-KING-LIMS"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img alt="BOOK-KING-LIMS: Library management system with borrowing, returns and multi-branch admin. (PHP)" src="profile/cards/project-4-light.svg" width="49%"></picture></a>
+
+<a href="https://www.instagram.com/Ay4_/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><img alt="Instagram" src="profile/cards/link-instagram-light.svg" width="23%"></picture></a> <a href="https://github.com/iamayham"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img alt="GitHub" src="profile/cards/link-github-light.svg" width="23%"></picture></a> <a href="https://www.linkedin.com/in/ayham-kalsam-3b518730b/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img alt="LinkedIn" src="profile/cards/link-linkedin-light.svg" width="23%"></picture></a> <a href="mailto:Ayham.kalsam@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img alt="Email" src="profile/cards/link-email-light.svg" width="23%"></picture></a>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img alt="git push origin main. Everything up-to-date." src="profile/cards/footer-light.svg" width="100%"></picture>
 
 </div>
-
-## About me
-
-I'm a full-stack developer who builds and ships web applications, mostly with TypeScript, React and Next.js on the front end and Node.js or PHP on the back end.
-
-I enjoy taking a feature from idea to production, from the database and API to the interface, and I add AI where it genuinely helps users. My recent work includes a bilingual Arabic and English business website with an AI customer assistant, and an AI study assistant.
-
-I'm open to full-stack and software engineering roles.
-
-## Featured projects
-
-### German Experts KSA
-A bilingual Arabic and English website for a European car service workshop in Riyadh, with service pages, appointment booking, a spare-parts catalog with customer accounts and orders, and WhatsApp and phone contact. I built the site end to end, including an AI customer assistant powered by the Gemini API and the backend for accounts and orders.
-
-**Stack:** PHP, JavaScript, Gemini API, PHPMailer<br>
-**Live site:** [germanexpertsksa.com](https://germanexpertsksa.com)
-
-### StudyGenie
-An AI study assistant that turns study material into summaries, quizzes and explanations, with saved chat history. It has JWT authentication, password reset by email OTP and PWA support, and the OpenAI key is kept on the server only.
-
-**Stack:** React, Vite, Tailwind CSS, Node.js, Express, MongoDB, OpenAI API<br>
-**Code:** [iamayham/StudyGenie](https://github.com/iamayham/StudyGenie)
-
-### AI HQ · in development
-A bilingual (Arabic and English) web platform for managing a team of AI agents, with role definitions and an interactive virtual office view. It is built security-first: owner-only sign-in, row-level security on every table, audit logging and a deny-by-default policy for anything an agent can run.
-
-**Stack:** Next.js, React, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Three.js, Zod, Zustand<br>
-**Status:** source code is private while in development
-
-### TechStore
-A full-stack e-commerce store with product and category pages, cart, checkout, customer profiles and an admin dashboard for products, categories, orders and users.
-
-**Stack:** Next.js 15, TypeScript, Tailwind CSS, Prisma, MySQL, Docker<br>
-**Code:** [iamayham/TechStore](https://github.com/iamayham/TechStore)
-
-### Expense Tracker
-A personal finance app for tracking income and expenses, with a dashboard and charts, custom categories, preferred currency, CSRF protection and password reset by email OTP.
-
-**Stack:** PHP, MySQL (PDO), JavaScript<br>
-**Code:** [iamayham/expense-tracker](https://github.com/iamayham/expense-tracker)
-
-### More projects
-- [Book King LIMS](https://github.com/iamayham/BOOK-KING-LIMS): library management system with borrowing, returns and multi-branch admin tools (PHP, MySQL, Docker)
-- [Login Test Automation](https://github.com/iamayham/login_test): Appium UI tests for an Android login flow (Java, JUnit 5, Maven)
-
-## Technical skills
-
-| Area | Technologies |
-| --- | --- |
-| Frontend | React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite |
-| Backend | Node.js, Express, PHP, REST APIs, JWT authentication |
-| Databases | PostgreSQL, MySQL, MongoDB, Prisma, Supabase |
-| AI & Integrations | OpenAI API, Gemini API, Resend, Brevo, Web Push |
-| Testing | Appium, JUnit 5, Java, Node.js test runner |
-| Deployment & Tools | Git, GitHub Actions, Docker, Vercel, Railway |
-
-## Contact
-
-You can reach me by email at [Ayham.kalsam@gmail.com](mailto:Ayham.kalsam@gmail.com) or on [LinkedIn](https://www.linkedin.com/in/ayham-kalsam-3b518730b/).

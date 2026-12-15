@@ -1,0 +1,104 @@
+{
+  "username": "iamayham",
+  "headerName": "AYHAM",
+  "fullName": "Ayham Kalsam",
+  "role": "Full-stack developer who builds web apps with AI built in",
+  "location": "Philippines",
+  "avatar": {
+    "file": "avatar.jpg",
+    "grid": 64,
+    "crop": {
+      "left": 0.008,
+      "top": -0.15,
+      "size": 0.62
+    }
+  },
+  "about": [
+    {
+      "message": "build AI HQ, a bilingual workspace for a team of AI agents",
+      "date": "today"
+    },
+    {
+      "message": "learn Supabase row-level security and Three.js",
+      "date": "this week"
+    },
+    {
+      "message": "ship germanexpertsksa.com with a Gemini AI assistant",
+      "date": "last month"
+    },
+    {
+      "message": "init: start BSIT and write my first lines of code",
+      "date": "2023"
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express",
+    "PHP",
+    "Java",
+    "Tailwind CSS",
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "Prisma",
+    "Supabase",
+    "Docker",
+    "Vercel"
+  ],
+  "projects": [
+    {
+      "name": "StudyGenie",
+      "url": "https://github.com/iamayham/StudyGenie",
+      "description": "AI study assistant that turns notes into summaries, quizzes and explanations.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "Node.js",
+        "OpenAI"
+      ]
+    },
+    {
+      "name": "TechStore",
+      "url": "https://github.com/iamayham/TechStore",
+      "description": "Full-stack e-commerce store with cart, checkout and an admin dashboard.",
+      "language": "TypeScript",
+      "tags": [
+        "Next.js",
+        "Prisma",
+        "MySQL"
+      ]
+    },
+    {
+      "name": "expense-tracker",
+      "url": "https://github.com/iamayham/expense-tracker",
+      "description": "Personal finance app with charts, custom categories and email OTP reset.",
+      "language": "PHP",
+      "tags": [
+        "PHP",
+        "MySQL",
+        "Charts"
+      ]
+    },
+    {
+      "name": "BOOK-KING-LIMS",
+      "url": "https://github.com/iamayham/BOOK-KING-LIMS",
+      "description": "Library management system with borrowing, returns and multi-branch admin.",
+      "language": "PHP",
+      "tags": [
+        "PHP",
+        "MySQL",
+        "Docker"
+      ]
+    }
+  ],
+  "links": {
+    "instagram": "https://www.instagram.com/Ay4_/",
+    "github": "https://github.com/iamayham",
+    "linkedin": "https://www.linkedin.com/in/ayham-kalsam-3b518730b/",
+    "email": "Ayham.kalsam@gmail.com"
+  }
+}
