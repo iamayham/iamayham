@@ -1,7 +1,7 @@
 <!-- Made by profile/render.mjs. Edit profile/config.json, not this file. -->
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img alt="Ayham Kalsam: Full-stack developer who builds web apps with AI built in, Philippines" src="profile/cards/header-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img alt="Ayham Kalsam: Full-Stack Developer | Databases &amp; AI Integration, Philippines" src="profile/cards/header-light.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img alt="About Ayham Kalsam: ship germanexpertsksa.com with a Gemini AI assistant; ship TechStore, a full-stack e-commerce store; ship StudyGenie, an AI assistant that turns notes into quizzes; init: start BOOK-KING-LIMS, a library management system" src="profile/cards/about-light.svg" width="100%"></picture>
 

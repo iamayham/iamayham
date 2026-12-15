@@ -384,7 +384,9 @@ function shortRange(a, b) {
 }
 
 async function header(theme, avatar) {
-  const roleLines = wrap(config.role, 40, 2);
+  const roleLines = config.role.includes(' | ')
+    ? config.role.split(' | ').map((part, i, all) => (i < all.length - 1 ? `${part} |` : part))
+    : wrap(config.role, 40, 2);
   const faceS = 300, fx = PAD, fy = PAD;
   const roleY = fy + faceS + 54;
   const h = roleY + (roleLines.length - 1) * 42 + 34;
