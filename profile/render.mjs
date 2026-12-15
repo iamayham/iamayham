@@ -729,7 +729,7 @@ for (const [id, build] of builders) {
 }
 
 // Fixed widths: wide screens show the cards at a sensible size, and GitHub's max-width:100% shrinks them to fit a phone.
-const CARD_W = '600', LINK_W = '296';
+const CARD_W = '500', LINK_W = '246';
 const pic = (id, width, alt) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${id}-dark.svg"><img alt="${esc(alt)}" src="profile/cards/${id}-light.svg" width="${width}"></picture>`;
 const projects = (config.projects || []).slice(0, 4);
 const readme = `<!-- Made by profile/render.mjs. Edit profile/config.json, not this file. -->
