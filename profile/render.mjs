@@ -390,7 +390,7 @@ async function header(theme, avatar) {
   const faceS = 300, fx = PAD, fy = PAD;
   const roleY = fy + faceS + 54;
   const h = roleY + (roleLines.length - 1) * 42 + 34;
-  const c = new Card('header', W, h, theme, { period: 13, label: `${config.fullName || config.headerName}: ${config.role}, ${config.location}` });
+  const c = new Card('header', W, h, theme, { period: 13, label: `${config.fullName || config.headerName}: ${config.role}${config.location ? `, ${config.location}` : ''}` });
   const t = theme;
   // face
   const N = avatar ? avatar.n : FACE_GRID;
