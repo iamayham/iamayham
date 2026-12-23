@@ -9,7 +9,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img alt="GitHub stats: Commits 108, PRs 4, Issues 0, Stars 0, Repos 9" src="profile/cards/stats-light.svg" width="500"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img alt="Top languages: PHP 35%, TypeScript 24%, CSS 23%, JavaScript 17%, Other 1%" src="profile/cards/languages-light.svg" width="500"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img alt="Top languages: PHP 34%, TypeScript 24%, CSS 23%, JavaScript 18%, Other 1%" src="profile/cards/languages-light.svg" width="500"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img alt="Contributions: 120 in the last year. Current streak 0 days. Longest streak 5 days." src="profile/cards/streak-light.svg" width="500"></picture>
 

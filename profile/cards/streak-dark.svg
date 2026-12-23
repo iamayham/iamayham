@@ -396,6 +396,7 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <rect x="755.24" y="124" width="10.3" height="10.3" rx="2" fill="#161B22" class="p d73"/>
 <rect x="755.24" y="136.87" width="10.3" height="10.3" rx="2" fill="#161B22" class="p d73"/>
 <rect x="755.24" y="149.74" width="10.3" height="10.3" rx="2" fill="#161B22" class="p d74"/>
+<rect x="755.24" y="162.61" width="10.3" height="10.3" rx="2" fill="#161B22" class="p d74"/>
 <rect x="316.66" y="187.35" width="12.3" height="12.3" rx="2.5" fill="#39D353" stroke="#AFF5B4" stroke-width="1.2" class="lit d110"/>
 <rect x="316.66" y="200.22" width="12.3" height="12.3" rx="2.5" fill="#39D353" stroke="#AFF5B4" stroke-width="1.2" class="lit d116"/>
 <rect x="329.53" y="123" width="12.3" height="12.3" rx="2.5" fill="#39D353" stroke="#AFF5B4" stroke-width="1.2" class="lit d122"/>
